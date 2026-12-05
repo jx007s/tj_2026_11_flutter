@@ -75,12 +75,16 @@ void main() {
   DDD d1 = DDD();
   print(d1.a);
   //print(d1._b);  private 접근불가
+  d1.setB(2345);
+  print(d1.getB());
+  d1.cc = 5678; //  d1.cc(5678)
+  print(d1.cc); //  d1.cc()
   d1.meth_1();
   //d1._meth_2();  private 접근불가
 
   EEE e1 = EEE();
   print(e1.a);
-  print(e1._b);  //private 이어도 같은 파일에서 정의시 접근가능
+  print(e1._b); //private 이어도 같은 파일에서 정의시 접근가능
   e1.meth_1();
-  e1._meth_2();  //private 이어도 같은 파일에서 정의시 접근가능
+  e1._meth_2(); //private 이어도 같은 파일에서 정의시 접근가능
 }
