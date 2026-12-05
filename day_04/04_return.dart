@@ -49,6 +49,15 @@ void fn_7(String a, int Function(int, String) b) {
   print("fn_7 끝 $a, $c");
 }
 
+// 리턴이 함수형인 고차함수
+// 리턴함수형 : String Function(int) :::  매개변수 int, 리턴 String 인 함수
+// 리턴값 : (aa) => "${aa} 하고 ${b}"
+//       매개변수 int aa  , 리턴값 String - "${aa} 하고 ${b}"
+String Function(int) fn_8(int b) {
+  print("fn_8 실행 $b");
+  return (aa) => "${aa} 하고 ${b}";
+}
+
 void main() {
   fn_1();
   int r1 = fn_2();
@@ -89,4 +98,15 @@ void main() {
   // (String, int)=>9012  : 익명함수(재사용불가 함수)
   //                        함수명이 없어서 재사용불가
   fn_7("고차함수고고3", (int, String) => 9012);
+  fn_7("고차함수고고3", (int aa, String bb) => aa + 100);
+  // 콜백함수의 매개변수 자료형 생략가능
+  fn_7("고차함수고고3", (aa, bb) => aa * 2);
+
+  fn_8(1357);
+
+  String Function(int) v8;
+
+  v8 = fn_8(2468); //리턴이 함수
+  String tt = v8(8888);
+  print("tt : $tt");
 }
