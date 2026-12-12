@@ -25,4 +25,10 @@ void main() async {
   r = await fn_2(); // fn_2() : async 함수 이므로 리턴을 받기위해서는 await필요
   print("r : $r"); //2초 뒤에 실행
   print("main ---- 3");
+  r = await fn_2(); // fn_2() : async 함수 이므로 리턴을 받기위해서는 await필요
+  print("r : $r"); //2초 뒤에 실행
+  print("main ---- 4");
+  r = await fn_2(); // fn_2() : async 함수 이므로 리턴을 받기위해서는 await필요
+  print("r : $r"); //2초 뒤에 실행
+  print("main ---- 5");
 }
