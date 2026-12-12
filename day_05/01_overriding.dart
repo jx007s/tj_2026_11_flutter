@@ -1,4 +1,15 @@
-class Par {
+class Grand {
+  String g1 = "할아버지g1", g2 = "할아버지g2";
+  void meth_g1() {
+    print("할아버지 meth_g1() ");
+  }
+
+  void meth_g2() {
+    print("할아버지 meth_g2() ");
+  }
+}
+
+class Par extends Grand {
   String a = "부모a", b = "부모b";
   final c = "부모c";
   void meth_1() {
@@ -22,6 +33,12 @@ class Par {
   late final void Function() meth_5 = () {
     print("부모 meth_5  ${a}, ${b}, ${c}");
   };
+
+  // 할아버지 멤버 overriding, hiding
+  String g1 = "부모g1";
+  void meth_g1() {
+    print("부모 meth_g1() ");
+  }
 }
 
 class Child extends Par {
@@ -42,7 +59,32 @@ class Child extends Par {
     print("자식 meth_4");
     return 5678;
   };
+
+  //String sa = super.a;  메소드 외부에서 super 사용불가
+
+  void meth_cc() {
+    // super : 부모접근자
+    print("자식 meth_cc :  ${a}, ${b}, ${c}, ${d} , ${super.a}, ${super.c}----");
+    super.meth_1();
+    super.meth_4();
+    print("${g1}, ${super.g1}");
+    //print("${super.super.g1}");
+    meth_g1();
+    print("------");
+    super.meth_g1();
+    //super.super.meth_g1();
+    print("자식 meth_cc 끝------------");
+  }
 }
+
+//클래스의 상수화
+final class Par2 {}
+
+//상수 클래스를 일반 클래스로 상속 불가
+//class Child2 extends Par2 {}
+
+//상수 클래스를 상수 클래스로 상속 가능
+final class Child22 extends Par2 {}
 
 void main() {
   Par pp = Par();
@@ -56,8 +98,13 @@ void main() {
   pp.meth_5();
   Child cc = Child();
   print("cc :  ${cc.a}, ${cc.b}, ${cc.c}, ${cc.d}");
+  //print("cc :  ${cc.super.a}");  클래스정의부가 아닌 곳에서 super 불가
   cc.meth_1();
   cc.meth_2();
   cc.meth_4();
   cc.meth_5();
+  print("cc :  ${cc.g1}, ${cc.g2}");
+  cc.meth_g1();
+  cc.meth_g2();
+  cc.meth_cc();
 }
