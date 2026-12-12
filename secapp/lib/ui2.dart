@@ -15,9 +15,24 @@ void main() {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: Scaffold(
-        appBar: AppBar(title: Text('제목이지')),
-        body: Center(
-          child: Column(children: [Text('아기상어'), Text('엄마상어'), Text('아빠상어')]),
+        appBar: AppBar(
+          title: Text('제목이지'),
+          centerTitle: true, //속성 설정
+          backgroundColor: Colors.redAccent,
+        ),
+        body: Padding(
+          padding: EdgeInsets.fromLTRB(100, 100, 100, 100), //패딩간격
+          child: ColoredBox(
+            color: Color.fromRGBO(255, 255, 0, 1),
+
+            //                      R     G   B   투명도
+            //                      0~255         0~1
+            child: Column(
+              children:
+                  //객체나열
+                  [Text('아기상어'), Text('엄마상어'), Text('아빠상어')],
+            ),
+          ),
         ),
       ),
     ),
