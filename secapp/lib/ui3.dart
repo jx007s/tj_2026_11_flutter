@@ -24,6 +24,7 @@ class ABCD extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: Scaffold(
+        backgroundColor: Color.fromRGBO(0, 255, 0, 1),
         appBar: AppBar(
           title: Text('ui3제목이지'),
           centerTitle: true, //속성 설정
@@ -39,7 +40,27 @@ class ABCD extends StatelessWidget {
             child: Column(
               children:
                   //객체나열
-                  [Text('아기상어'), Text('엄마상어'), Text('아빠상어')],
+                  [
+                    Text(
+                      '아기상어',
+                      style: TextStyle(
+                        color: Color.fromRGBO(255, 0, 255, 1),
+                        fontSize: 50,
+                        fontWeight: FontWeight.bold, //글자두께
+                        letterSpacing: 2.0, //자간
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    Text('엄마상어'),
+                    SizedBox(height: 20),
+                    Text('아빠상어'),
+                    CircleAvatar(
+                      ///이미지
+                      backgroundImage: AssetImage('fff/son_1.jpg'),
+                      //pubspec.yaml 의 assets: 항목에 이미지 등록
+                      radius: 50,
+                    ),
+                  ],
             ),
           ),
         ),
