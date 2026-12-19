@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
 
               Column(
                 //컬럼의 영역을 전체로 처리
-                mainAxisSize: MainAxisSize.min,   //컬럼의 영역을 가장작은 크기로 처리
+                mainAxisSize: MainAxisSize.min, //컬럼의 영역을 가장작은 크기로 처리
                 children: [
                   Container(
                     color: Colors.deepPurple,
@@ -65,3 +65,5 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+//// diaryapp.dart
