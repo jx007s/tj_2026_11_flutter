@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// toast 임포트
+import 'package:fluttertoast/fluttertoast.dart';
+
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
@@ -19,6 +22,7 @@ class MyApp extends StatelessWidget {
         body: Center(
           child: TextButton(
             onPressed: () {
+              myToast();
               print("눌렀구나");
             },
             child: Text("버튼이야", style: TextStyle(color: Colors.white)),
@@ -28,4 +32,17 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
+}
+
+// 리턴값이 없다
+void myToast() {
+  Fluttertoast.showToast(
+    backgroundColor: Colors.pink,
+    msg: "토스트 눌렀지롱",
+    toastLength: Toast.LENGTH_SHORT,
+    gravity: ToastGravity.CENTER,
+    timeInSecForIosWeb: 2, //표시시간 (초)
+
+    fontSize: 16,
+  );
 }
