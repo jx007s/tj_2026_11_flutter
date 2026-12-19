@@ -63,6 +63,53 @@ class MyApp extends StatelessWidget {
                     bottomRight: Radius.circular(20),
                   ),
                 ),
+                otherAccountsPictures: <Widget>[
+                  // 다른계정 이미지
+                  CircleAvatar(
+                    backgroundColor: Colors.yellow,
+                    backgroundImage: AssetImage("fff/son_2.jpg"),
+                  ),
+                  CircleAvatar(
+                    backgroundColor: Colors.yellow,
+                    backgroundImage: AssetImage("fff/son_3.jpg"),
+                  ),
+                ],
+              ),
+
+              ListTile(
+                //왼쪽 아이콘
+                leading: Icon(Icons.home, color: Colors.grey[850]),
+                title: Text("홈"),
+                //오른쪽 아이콘
+                trailing: Icon(Icons.add),
+                onTap: () {
+                  print("홈버튼 클릭");
+                },
+              ),
+
+              ListTile(
+                //왼쪽 아이콘
+                leading: Icon(Icons.emoji_events, color: Colors.grey[850]),
+                title: Text("이벤트"),
+                //오른쪽 아이콘
+                trailing: Icon(Icons.add),
+                onTap: () {
+                  print("이벤트 클릭");
+                },
+              ),
+
+              ListTile(
+                //왼쪽 아이콘
+                leading: Icon(
+                  Icons.enhance_photo_translate,
+                  color: Colors.grey[850],
+                ),
+                title: Text("포토"),
+                //오른쪽 아이콘
+                trailing: Icon(Icons.add),
+                onTap: () {
+                  print("포토버튼 클릭");
+                },
               ),
             ],
           ),
