@@ -51,6 +51,18 @@ class MyApp extends StatelessWidget {
               UserAccountsDrawerHeader(
                 accountName: Text("드로우이름"),
                 accountEmail: Text("이메일칸이야"),
+                currentAccountPicture: CircleAvatar(
+                  backgroundColor: Colors.yellow,
+                  backgroundImage: AssetImage("fff/son_1.jpg"),
+                ),
+                onDetailsPressed: () {},
+                decoration: BoxDecoration(
+                  color: Colors.green[700], //바탕색
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(20),
+                    bottomRight: Radius.circular(20),
+                  ),
+                ),
               ),
             ],
           ),
