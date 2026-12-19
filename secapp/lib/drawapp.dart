@@ -118,3 +118,10 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
+/*
+thirdapp 에
+drawapp2.dart
+ drawer 화면과 
+  2개의 ListTile을 구성해 주세요
+*/

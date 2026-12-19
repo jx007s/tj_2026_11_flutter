@@ -41,4 +41,10 @@ https://code.visualstudio.com/
     실행 및 디버그 ->  Dart & Flutter 로 실행
     
  
-
+토스트 라이브러리 설치
+실행하는 앱 프롬프트 터미널로 열기
+앱 폴더 선택 -> 마우스 오른쪽 버튼 -> 터미널 열기
+프로젝트 이름 : secapp
+F:\public\tj\2026_11\study\tj_2026_11_flutter\secapp>
+실행
+flutter pub add fluttertoast 
