@@ -44,6 +44,10 @@ class MyFormPageState extends State<MyFormPage> {
 
   RangeValues rrVal = RangeValues(40, 60); //RangeSlider 기본값
 
+  int starNum = 2;
+
+  String? hobbyVal;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -170,6 +174,70 @@ class MyFormPageState extends State<MyFormPage> {
                 rrVal = vv;
               });
             },
+          ),
+
+          SizedBox(height: 10),
+          Text('별점 : ${starNum + 1}'),
+          Row(
+            children: List.generate(5, (i) {
+              print(i);
+              // 5개의 별(외곽선)
+              // return IconButton(
+              //   icon: Icon(Icons.star_border_outlined, color: Colors.amber),
+              //   onPressed: () {},
+              // );
+              return IconButton(
+                icon: Icon(
+                  i <= starNum ? Icons.star : Icons.star_border_outlined,
+                  color: Colors.amber,
+                ),
+                onPressed: () => setState(() => starNum = i),
+              );
+            }),
+          ),
+
+          SizedBox(height: 10),
+          Text('드랍다운 : ${hobbyVal}'),
+          DropdownButtonFormField(
+            initialValue: hobbyVal, //초기값
+            decoration: InputDecoration(
+              labelText: "취미선택하세요",
+              prefix: Icon(Icons.work_outline),
+              border: OutlineInputBorder(),
+            ),
+            items: [
+              DropdownMenuItem(value: "등산", child: Text("등산")),
+              DropdownMenuItem(value: "코딩", child: Text("코딩")),
+              DropdownMenuItem(value: "공부", child: Text("공부")),
+              DropdownMenuItem(value: "개발", child: Text("개발")),
+            ],
+            onChanged: (vv) => setState(() => hobbyVal = vv),
+            // 변경한 DropdownMenuItem 의 value 가 vv 로 들어옴
+          ),
+
+          SizedBox(height: 10),
+          Text('Wrap : ${hobbyVal}'),
+          Wrap(
+            spacing: 8, //가로간격
+            runSpacing: 8, //세로간격 - 항목이 많아 다음행으로 배치되었을때 행과 행사이
+            children: [
+              FilterChip(label: Text("발라드"), onSelected: (vv) {}),
+              FilterChip(
+                label: Text("손라드"),
+                onSelected: (vv) {},
+                selected: true,
+              ),
+              FilterChip(
+                label: Text("제라드"),
+                onSelected: (vv) {},
+                selected: false,
+              ),
+              FilterChip(
+                label: Text("눈라드"),
+                onSelected: (vv) {},
+                selected: true,
+              ),
+            ],
           ),
         ],
       ),
