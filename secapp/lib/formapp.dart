@@ -48,6 +48,10 @@ class MyFormPageState extends State<MyFormPage> {
 
   String? hobbyVal;
 
+  Set<String> _rade = {'손라드', '제라드'}; //private
+
+  final _radeArr = ['발라드', '손라드', '제라드', '눈라드'];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -216,11 +220,11 @@ class MyFormPageState extends State<MyFormPage> {
           ),
 
           SizedBox(height: 10),
-          Text('Wrap : ${hobbyVal}'),
+          Text('Wrap : ${_rade}'),
           Wrap(
             spacing: 8, //가로간격
             runSpacing: 8, //세로간격 - 항목이 많아 다음행으로 배치되었을때 행과 행사이
-            children: [
+            /*children: [
               FilterChip(label: Text("발라드"), onSelected: (vv) {}),
               FilterChip(
                 label: Text("손라드"),
@@ -237,7 +241,27 @@ class MyFormPageState extends State<MyFormPage> {
                 onSelected: (vv) {},
                 selected: true,
               ),
-            ],
+            ], */
+            children: _radeArr.map((ee) {
+              return FilterChip(
+                label: Text(ee),
+                selected: _rade.contains(ee),
+                onSelected: (vv) {
+                  // vv : select 상태
+                  //print("${ee} : ${vv}");
+                  setState(() {
+                    if (vv) {
+                      //선택상태로 된다면
+                      _rade.add(ee); //선택항목에 추가
+                    } else {
+                      //선택해제상태로 된다면
+                      _rade.remove(ee); //선택항목에서 제거
+                    }
+                    print("${ee} : ${vv}, ${_rade}");
+                  });
+                },
+              );
+            }).toList(),
           ),
         ],
       ),
