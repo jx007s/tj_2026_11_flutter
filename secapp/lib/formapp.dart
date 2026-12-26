@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(MyApp());
 
@@ -10,108 +11,168 @@ state                 없음                있음
                       상태관리변화
 컨트롤러관리          직접관리X           각 컨트롤러등을 dispose()로 해제
 상대적오버헤드        가벼움              State 객체생성,유지 등이 추가
+
+
+MyApp(StatelessWidget)
+   ㄴMyFormPage(StatefulWidget)
+      ㄴMyFormPageState(State)
 */
-
 class MyApp extends StatelessWidget {
-  bool obscurePw = true; // 비밀번호 보이기/안보이기 상태
-  // true : 안보이기
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false, //디버깅 배너 지우기
       title: "입력폼",
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("입력폼"),
-          centerTitle: true,
-          backgroundColor: Colors.red,
-          elevation: 0,
-        ),
-
-        // 스크롤 가능한 뷰
-        body: ListView(
-          padding: EdgeInsets.all(10),
-          children: [
-            //일반 텍스트
-            TextField(
-              decoration: InputDecoration(
-                labelText: "이름",
-                hintText: "장동건",
-                prefixIcon: Icon(Icons.person_outline),
-                border: OutlineInputBorder(),
-              ),
-            ),
-            SizedBox(height: 10),
-
-            TextField(
-              // 이메일입력형식
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: "이메일",
-                hintText: "aaa@aaa.com",
-                prefixIcon: Icon(Icons.email_outlined),
-                suffixIcon: IconButton(
-                  onPressed: () => {print("이메일버튼눌렀어요")},
-                  icon: Icon(Icons.clear),
-                ),
-                border: UnderlineInputBorder(),
-              ),
-            ),
-
-            SizedBox(height: 10),
-
-            TextField(
-              // 비밀번호
-              //obscureText: true, //비밀번호 내용 가리기
-              obscureText: obscurePw, //비밀번호 내용 가리기
-              decoration: InputDecoration(
-                labelText: "비밀번호",
-                prefixIcon: Icon(Icons.lock_outline),
-                suffixIcon: IconButton(
-                  onPressed: () {
-                    //obscurePw = !obscurePw; // 값은 변경되었으나 화면 갱신은 하지 않음
-                    setState(() {
-                      obscurePw = !obscurePw;
-                    });
-                    print("비밀번호버튼눌렀어요 ${obscurePw}");
-                  },
-                  icon: Icon(
-                    obscurePw ? Icons.visibility_off : Icons.visibility,
-                  ),
-                ),
-                border: UnderlineInputBorder(),
-              ),
-            ),
-
-            SizedBox(height: 10),
-
-            TextField(
-              // 연락처입력형식
-              keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: "연락처",
-                hintText: "aaa@aaa.com",
-                prefixIcon: Icon(Icons.email_outlined),
-                suffixIcon: IconButton(
-                  onPressed: () => {print("이메일버튼눌렀어요")},
-                  icon: Icon(Icons.clear),
-                ),
-                border: UnderlineInputBorder(),
-              ),
-            ),
-          ],
-        ),
-      ),
+      home: MyFormPage(),
     );
   }
 }
 
 class MyFormPage extends StatefulWidget {
   @override
-  State<StatefulWidget> createState() {
-    // TODO: implement createState
-    throw UnimplementedError();
+  State<MyFormPage> createState() {
+    return MyFormPageState(); //MyFormPageState 연결
+  }
+}
+
+// State 클래스
+class MyFormPageState extends State<MyFormPage> {
+  bool obscurePw = true; // 비밀번호 보이기/안보이기 상태
+  // true : 안보이기
+  double ssVal = 80; //슬라이더 기본값
+
+  RangeValues rrVal = RangeValues(40, 60); //RangeSlider 기본값
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("입력폼"),
+        centerTitle: true,
+        backgroundColor: Colors.red,
+        elevation: 0,
+      ),
+
+      // 스크롤 가능한 뷰
+      body: ListView(
+        padding: EdgeInsets.all(10),
+        children: [
+          /// 1. 텍스트
+          //일반 텍스트
+          TextField(
+            decoration: InputDecoration(
+              labelText: "이름",
+              hintText: "장동건",
+              prefixIcon: Icon(Icons.person_outline),
+              border: OutlineInputBorder(),
+            ),
+          ),
+          SizedBox(height: 10),
+
+          TextField(
+            // 이메일입력형식
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              labelText: "이메일",
+              hintText: "aaa@aaa.com",
+              prefixIcon: Icon(Icons.email_outlined),
+              suffixIcon: IconButton(
+                onPressed: () => {print("이메일버튼눌렀어요")},
+                icon: Icon(Icons.clear),
+              ),
+              border: UnderlineInputBorder(),
+            ),
+          ),
+
+          SizedBox(height: 10),
+
+          TextField(
+            // 비밀번호
+            //obscureText: true, //비밀번호 내용 가리기
+            obscureText: obscurePw, //비밀번호 내용 가리기
+            decoration: InputDecoration(
+              labelText: "비밀번호",
+              prefixIcon: Icon(Icons.lock_outline),
+              suffixIcon: IconButton(
+                onPressed: () {
+                  //obscurePw = !obscurePw; // 값은 변경되었으나 화면 갱신은 하지 않음
+                  setState(() {
+                    // 리빌드 : 변수값의 변화에 따른 화면 갱신
+                    // setState : StatefulWidget 에서 호출가능
+                    obscurePw = !obscurePw;
+                  });
+                  print("비밀번호버튼눌렀어요 ${obscurePw}");
+                },
+                icon: Icon(obscurePw ? Icons.visibility_off : Icons.visibility),
+              ),
+              border: UnderlineInputBorder(),
+            ),
+          ),
+
+          SizedBox(height: 10),
+
+          TextField(
+            // 연락처입력형식
+            keyboardType: TextInputType.number,
+            // 숫자만 입력 가능
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: InputDecoration(
+              labelText: "연락처",
+              hintText: "01012345678",
+              prefixIcon: Icon(Icons.phone_outlined),
+              border: UnderlineInputBorder(),
+            ),
+          ),
+
+          SizedBox(height: 10),
+
+          //다중 행
+          TextField(
+            maxLines: 3,
+            maxLength: 100,
+            decoration: InputDecoration(
+              labelText: "자기소개",
+              prefixIcon: Icon(Icons.person_outline),
+              border: OutlineInputBorder(),
+            ),
+          ),
+
+          //2. 슬라이더
+          SizedBox(height: 10),
+          Text('슬라이더 : ${ssVal}'),
+          Slider(
+            min: 20,
+            max: 160,
+            divisions: 20,
+            value: ssVal,
+            label: '${ssVal}이지',
+            onChanged: (vv) {
+              //vv : 슬라이더에서 선택한 값
+              setState(() {
+                ssVal = vv;
+              });
+            },
+          ),
+
+          SizedBox(height: 10),
+          Text('구간 슬라이더 : ${rrVal.start} => ${rrVal.end}'),
+          RangeSlider(
+            min: 10,
+            max: 100,
+            //labels: RangeLabels('40부터', '60까지'),
+            divisions: 10,
+            labels: RangeLabels('${rrVal.start}부터', '${rrVal.end}까지'),
+            //values: RangeValues(40, 60), //구간으로 표시
+            values: rrVal, //구간으로 표시
+            onChanged: (vv) {
+              setState(() {
+                rrVal = vv;
+              });
+            },
+          ),
+        ],
+      ),
+    );
   }
 }
