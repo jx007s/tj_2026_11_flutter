@@ -52,6 +52,18 @@ class MyFormPageState extends State<MyFormPage> {
 
   final _radeArr = ['발라드', '손라드', '제라드', '눈라드'];
 
+  String _gender = 'f';
+
+  bool _chk1 = false, _chk2 = false, _eventChk = false;
+
+  TimeOfDay? _myTime;
+
+  DateTime? _myDate;
+
+  final weekTitle = ' 월화수목금토일';
+  //           월 ~ 일
+  // weekday   1 -> 7
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -262,6 +274,92 @@ class MyFormPageState extends State<MyFormPage> {
                 },
               );
             }).toList(),
+          ),
+
+          SizedBox(height: 10),
+          Text('Radio : ${_gender}'),
+          RadioGroup(
+            groupValue: _gender,
+            onChanged: (vv) => setState(() => _gender = vv!),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 120,
+                  child: RadioListTile(value: 'f', title: Text("여")),
+                ),
+                SizedBox(
+                  width: 120,
+                  child: RadioListTile(value: 'm', title: Text("남")),
+                ),
+              ],
+            ),
+          ),
+
+          Divider(), // 수평선
+          CheckboxListTile(
+            title: Text("일용약관"),
+            onChanged: (vv) => setState(() => _chk1 = vv ?? false),
+            value: _chk1,
+          ),
+          CheckboxListTile(
+            title: Text("이용약관"),
+            onChanged: (vv) => setState(() => _chk2 = vv ?? false),
+            value: _chk2,
+          ),
+
+          Divider(), // 수평선
+          SwitchListTile(
+            title: Text("이벤트 수신"),
+            value: _eventChk,
+            onChanged: (vv) => setState(() => _eventChk = vv ?? false),
+          ),
+
+          Divider(), // 수평선
+          Expanded(
+            //화면 가로 크기 전부 차지
+            child: OutlinedButton.icon(
+              icon: Icon(Icons.calendar_today_outlined),
+              label: Text(
+                _myDate == null
+                    ? '날짜선택'
+                    : '${_myDate!.year}-${_myDate!.month}-${_myDate!.day} (${weekTitle[_myDate!.weekday]})',
+              ),
+              onPressed: () async {
+                // 눌렀을때 날짜 선택 픽커를 열고 선택하여 시간 대입
+
+                // await 비동기 처리 ==> async 설정 필수
+                final selDate = await showDatePicker(
+                  context: context, //현재앱의 설정값
+                  initialDate: _myDate ?? DateTime.now(), //기본날짜 ? 현재날짜
+                  firstDate: DateTime(2010),
+                  lastDate: DateTime(2030),
+                );
+                if (selDate != null) {
+                  setState(() => _myDate = selDate);
+                }
+              },
+            ),
+          ),
+
+          Divider(), // 수평선
+          Expanded(
+            //화면 가로 크기 전부 차지
+            child: OutlinedButton.icon(
+              icon: Icon(Icons.access_time),
+              label: Text(_myTime == null ? '시간선택' : _myTime!.format(context)),
+              onPressed: () async {
+                // 눌렀을때 시간 선택 픽커를 열고 선택하여 시간 대입
+
+                // await 비동기 처리 ==> async 설정 필수
+                final selTime = await showTimePicker(
+                  context: context, //현재앱의 설정값
+                  initialTime: _myTime ?? TimeOfDay.now(), //초기시간
+                );
+                if (selTime != null) {
+                  setState(() => _myTime = selTime);
+                }
+              },
+            ),
           ),
         ],
       ),
