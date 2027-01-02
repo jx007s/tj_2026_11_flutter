@@ -41,7 +41,13 @@ class CameraHome extends StatefulWidget {
 class CamHomeState extends State<CameraHome> {
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
-    throw UnimplementedError();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("카메라앱 타이틀"),
+        centerTitle: true,
+        backgroundColor: Colors.red,
+        elevation: 0,
+      ),
+    );
   }
 }
