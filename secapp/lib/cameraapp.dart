@@ -11,6 +11,8 @@ void main() async {
 
   _cameras = await availableCameras();
 
+  print("_cameras.length : ${_cameras.length}");
+
   runApp(MyApp());
 }
 
@@ -21,14 +23,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false, //디버깅 배너 지우기
       title: "카메라앱",
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("카메라앱"),
-          centerTitle: true,
-          backgroundColor: Colors.red,
-          elevation: 0,
-        ),
-      ),
+      home: CameraHome(),
     );
   }
 }
@@ -39,15 +34,76 @@ class CameraHome extends StatefulWidget {
 }
 
 class CamHomeState extends State<CameraHome> {
+  late CameraController _controller; //카메라 하드웨어 제어하는 컨트롤러
+  String? _savePath = "경로없음"; // 촬영한 사진의 임시 저장 경로
+
+  // 앱 실행(build) 전 초기화 하는 메소드(자동실행)
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState(); //필수요소
+
+    // 첫번째 카메라(보통 후면카메라)와 해상도:medium  으로 컨트롤러 생성
+    _controller = CameraController(_cameras.first, ResolutionPreset.medium);
+
+    //카메라 초기화 시작 -> 완료시 콜백에서 화면 갱신
+    _controller.initialize().then((_) {
+      if (mounted) setState(() {}); //mounted(카메라초기화완료) : 화면재실행 요청
+    });
+    print("initState() 실행");
+  }
+
   @override
   Widget build(BuildContext context) {
+    //카메라 준비 전
+    if (!_controller.value.isInitialized) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text("카메라앱 준비 전"),
+          centerTitle: true,
+          backgroundColor: Colors.red,
+          elevation: 0,
+        ),
+        // 카메라 준비 전에는 회전하는 인디케이터
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    //카메라 준비 완료
     return Scaffold(
       appBar: AppBar(
-        title: Text("카메라앱 타이틀"),
+        title: Text("카메라앱 준비완료"),
         centerTitle: true,
         backgroundColor: Colors.red,
         elevation: 0,
       ),
+
+      body: Column(
+        children: [
+          // 카메라 프리뷰
+          Expanded(child: CameraPreview(_controller)),
+
+          // 촬영경로
+          Text("경로 : $_savePath", maxLines: 1),
+
+          // 카메라 촬영버튼
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: ElevatedButton(onPressed: _takePhoto, child: Text("촬영")),
+          ),
+        ],
+      ),
     );
+  }
+
+  //사진 촬영 후 작업
+  Future<void> _takePhoto() async {
+    // 촬영 및 임시 파일
+    final file = await _controller.takePicture();
+    if (!mounted) return; // 활영중 화면 결합이 없다면 실행하지 않고 나가기
+    //화면 갱신
+    setState(() {
+      _savePath = file.path;
+    });
   }
 }
