@@ -1,6 +1,7 @@
 https://github.com/jx007s/tj_2026_11_flutter
 
 
+I. 환경설정
 
 https://developer.android.com/studio/install?hl=ko
 1. 안드로이드 스튜디오 설치
@@ -41,7 +42,7 @@ https://code.visualstudio.com/
     실행 및 디버그 ->  Dart & Flutter 로 실행
     
  
-토스트 라이브러리 설치
+II. 토스트 라이브러리 설치
 실행하는 앱 프롬프트 터미널로 열기
 앱 폴더 선택 -> 마우스 오른쪽 버튼 -> 터미널 열기
 프로젝트 이름 : secapp
@@ -50,15 +51,29 @@ F:\public\tj\2026_11\study\tj_2026_11_flutter\secapp>
 flutter pub add fluttertoast 
 
 
-카메라앱
-카메라앱 패키지 설치
-pubspec.yaml  파일
-
+III. 카메라앱
+1. 카메라앱 패키지 설치
+1.1 pubspec.yaml  파일 수정
 약 30번째 라인
 dependencies:
   flutter:
     sdk: flutter
-  camera: ^0.11.0
-  gal: ^2.3.0
+  camera: ^0.11.0   ##추가내용
+  gal: ^2.3.0       ##추가내용
+
+1.2  패키지 다운로드
+앱에서 터미널 열기
+secapp - 마우스 오른쪽버튼 : 통합 터미널에서 열기(intergrate terminal in open)
+flutter pub get 실행
+...\secapp>flutter pub get
+
+2. 플랫폼 권한 설정
+-- 카메라를 사용할 수 있는 설정으로 변경
+android/app/build.gradle.kts
+defaultConfig {
+    ...
+    minSdk = 21 // 최소버전을 212 이상으로 설정
+    ...
+}
 
 
