@@ -48,3 +48,17 @@ https://code.visualstudio.com/
 F:\public\tj\2026_11\study\tj_2026_11_flutter\secapp>
 실행
 flutter pub add fluttertoast 
+
+
+카메라앱
+카메라앱 패키지 설치
+pubspec.yaml  파일
+
+약 30번째 라인
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0
+  gal: ^2.3.0
+
+
