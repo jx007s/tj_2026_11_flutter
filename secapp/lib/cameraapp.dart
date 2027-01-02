@@ -1,6 +1,18 @@
+import 'package:camera/camera.dart'; //카메라 컨트롤러, 카메라Preview 사용
 import 'package:flutter/material.dart';
 
-void main() => runApp(MyApp());
+//지연 선언 : 앱시작 직후 카메라 기기 조회하여 목록(_cameras)으로 저장
+late List<CameraDescription> _cameras;
+
+void main() async {
+  // 플랫폼 호출 전에 Flutter 엔진 바이딩 초기화
+  //  --> 카메라 사용응답(availableCameras();)을 위해서 사용
+  WidgetsFlutterBinding.ensureInitialized();
+
+  _cameras = await availableCameras();
+
+  runApp(MyApp());
+}
 
 class MyApp extends StatelessWidget {
   @override
@@ -18,5 +30,18 @@ class MyApp extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class CameraHome extends StatefulWidget {
+  @override
+  State<StatefulWidget> createState() => CamHomeState();
+}
+
+class CamHomeState extends State<CameraHome> {
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    throw UnimplementedError();
   }
 }
