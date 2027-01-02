@@ -1,4 +1,5 @@
 import 'package:camera/camera.dart'; //카메라 컨트롤러, 카메라Preview 사용
+import 'package:gal/gal.dart'; //촬영한 이미지를 기기 갤러리에 저장
 import 'package:flutter/material.dart';
 
 //지연 선언 : 앱시작 직후 카메라 기기 조회하여 목록(_cameras)으로 저장
@@ -115,6 +116,10 @@ class CamHomeState extends State<CameraHome> {
   Future<void> _takePhoto() async {
     // 촬영 및 임시 파일
     final file = await _controller.takePicture();
+
+    // 임시 파일 경로를 시스템 갤러리에 복사,저장
+    await Gal.putImage(file.path);
+
     if (!mounted) return; // 활영중 화면 결합이 없다면 실행하지 않고 나가기
     //화면 갱신
     setState(() {
