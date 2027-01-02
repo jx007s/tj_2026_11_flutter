@@ -33,6 +33,14 @@ class CameraHome extends StatefulWidget {
   State<StatefulWidget> createState() => CamHomeState();
 }
 
+/*
+라이프사이클
+
+initState()  -> build()  ->   dispose()
+
+
+*/
+
 class CamHomeState extends State<CameraHome> {
   late CameraController _controller; //카메라 하드웨어 제어하는 컨트롤러
   String? _savePath = "경로없음"; // 촬영한 사진의 임시 저장 경로
@@ -51,6 +59,13 @@ class CamHomeState extends State<CameraHome> {
       if (mounted) setState(() {}); //mounted(카메라초기화완료) : 화면재실행 요청
     });
     print("initState() 실행");
+  }
+
+  @override
+  void dispose() {
+    // 앱 종료시 실행
+    _controller.dispose(); // 카메라 세션/리소스 해제
+    super.dispose(); //부모 State 정리
   }
 
   @override
