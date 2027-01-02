@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:camera/camera.dart'; //카메라 컨트롤러, 카메라Preview 사용
 import 'package:gal/gal.dart'; //촬영한 이미지를 기기 갤러리에 저장
 import 'package:flutter/material.dart';
@@ -47,6 +49,7 @@ class CamHomeState extends State<CameraHome> {
   late CameraController _controller; //카메라 하드웨어 제어하는 컨트롤러
   final _picker = ImagePicker(); // 갤러리 선택 인스턴스
   String? _savePath = "경로없음"; // 촬영한 사진의 임시 저장 경로
+  bool _hasImg = false; //실제 파일 경로가 있는지 여부(촬영,불러오기시 확인)
 
   // 앱 실행(build) 전 초기화 하는 메소드(자동실행)
   @override
@@ -101,6 +104,13 @@ class CamHomeState extends State<CameraHome> {
           // 카메라 프리뷰
           Expanded(child: CameraPreview(_controller)),
 
+          // 사진 보기(촬영 또는 불러오기에서 사진이 있을때만)
+          if (_hasImg && _savePath != "경로없음")
+            SizedBox(
+              height: 100,
+              child: Image.file(File(_savePath!), fit: BoxFit.cover),
+            ),
+
           // 촬영경로
           Text("경로 : $_savePath", maxLines: 1),
 
@@ -137,6 +147,8 @@ class CamHomeState extends State<CameraHome> {
     //화면 갱신
     setState(() {
       _savePath = file.path;
+      // 선택한 이미지가 있다
+      _hasImg = true;
     });
   }
 
@@ -149,6 +161,10 @@ class CamHomeState extends State<CameraHome> {
 
     if (picked == null) {
       // 사용자가 선택 취소하여 파일이 없는 경우
+      _savePath = "경로없음";
+      // 선택한 이미지가 없음
+      _hasImg = false;
+
       return;
     }
     if (!mounted) return; // 활영중 화면 결합이 없다면 실행하지 않고 나가기
@@ -157,6 +173,8 @@ class CamHomeState extends State<CameraHome> {
     setState(() {
       // 선택한 파일의 경로
       _savePath = picked.path;
+      // 선택한 이미지가 있다
+      _hasImg = true;
     });
   }
 }
