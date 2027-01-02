@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart'; //카메라 컨트롤러, 카메라Preview 사용
 import 'package:gal/gal.dart'; //촬영한 이미지를 기기 갤러리에 저장
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 //지연 선언 : 앱시작 직후 카메라 기기 조회하여 목록(_cameras)으로 저장
 late List<CameraDescription> _cameras;
@@ -44,6 +45,7 @@ initState()  -> build()  ->   dispose()
 
 class CamHomeState extends State<CameraHome> {
   late CameraController _controller; //카메라 하드웨어 제어하는 컨트롤러
+  final _picker = ImagePicker(); // 갤러리 선택 인스턴스
   String? _savePath = "경로없음"; // 촬영한 사진의 임시 저장 경로
 
   // 앱 실행(build) 전 초기화 하는 메소드(자동실행)
@@ -107,6 +109,17 @@ class CamHomeState extends State<CameraHome> {
             padding: EdgeInsets.all(16),
             child: ElevatedButton(onPressed: _takePhoto, child: Text("촬영")),
           ),
+          SizedBox(height: 20),
+
+          //가져오기 버튼
+          Padding(
+            padding: EdgeInsets.all(16),
+            child: ElevatedButton(
+              onPressed: _pickGall,
+              child: Text("갤러리 가져오기"),
+            ),
+          ),
+          SizedBox(height: 30),
         ],
       ),
     );
@@ -124,6 +137,26 @@ class CamHomeState extends State<CameraHome> {
     //화면 갱신
     setState(() {
       _savePath = file.path;
+    });
+  }
+
+  // 갤러리에서 사진 1장 가져오기
+  Future<void> _pickGall() async {
+    // 실제 갤러리 : ImageSource.gallery
+    // 소스로부터 파일1개 선택 : _picker.pickImage(소스)
+    // picked : 선택하여 가져온 파일
+    final XFile? picked = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (picked == null) {
+      // 사용자가 선택 취소하여 파일이 없는 경우
+      return;
+    }
+    if (!mounted) return; // 활영중 화면 결합이 없다면 실행하지 않고 나가기
+
+    //화면 갱신
+    setState(() {
+      // 선택한 파일의 경로
+      _savePath = picked.path;
     });
   }
 }
